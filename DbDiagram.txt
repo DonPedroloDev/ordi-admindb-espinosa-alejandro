@@ -1,0 +1,129 @@
+Table sedes {
+  id int [pk, increment]
+  nombre varchar(100)
+  direccion varchar(255)
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
+
+Table aseguradoras {
+  id int [pk, increment]
+  nombre varchar(150)
+  telefono varchar(50)
+  email varchar(100)
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
+
+Table pacientes {
+  id int [pk, increment]
+  nombre varchar(150)
+  apellido varchar(150)
+  fecha_nacimiento date
+  telefono varchar(50)
+  email varchar(100)
+  aseguradora_id int [ref: > aseguradoras.id]
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
+
+Table medicos {
+  id int [pk, increment]
+  nombre varchar(150)
+  apellido varchar(150)
+  especialidad varchar(100)
+  numero_colegiado varchar(50)
+
+  sede_id int [ref: > sedes.id]
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
+
+Table citas {
+  id int [pk, increment]
+  paciente_id int [ref: > pacientes.id]
+  medico_id int [ref: > medicos.id]
+  fecha datetime
+  consultorio varchar(50)
+  motivo varchar(255)
+
+  sede_id int [ref: > sedes.id]
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
+
+Table consultas {
+  id int [pk, increment]
+  paciente_id int [ref: > pacientes.id]
+  medico_id int [ref: > medicos.id]
+  cita_id int [ref: > citas.id]
+  fecha datetime
+  diagnostico varchar(255)
+  tratamiento varchar(255)
+  signos_vitales int()
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
+
+Table medicamentos {
+  id int [pk, increment]
+  nombre varchar(150)
+  descripcion varchar(255)
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
+
+Table medicamentos_consulta {
+  id int [pk, increment]
+  consulta_id int [ref: > consultas.id]
+  medicamento_id int [ref: > medicamentos.id]
+  fecha datetime
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
+
+Table historial_estancias {
+  id int [pk, increment]
+  paciente_id int [ref: > pacientes.id]
+  fecha_ingreso datetime
+  fecha_egreso datetime
+  sede_id int [ref: > sedes.id]
+
+  created_at datetime
+  created_by varchar(50)
+  updated_at datetime
+  updated_by varchar(50)
+  active boolean
+}
